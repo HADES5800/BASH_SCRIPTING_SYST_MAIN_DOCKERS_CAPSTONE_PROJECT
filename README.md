@@ -1,161 +1,133 @@
-# 🧰 System Maintenance Suite (Docker + Bash)
+🧰 Dockerized System Maintenance & Backup Suite (Bash + Docker)
 
-A lightweight, **Dockerized System Maintenance Suite** built entirely with **Bash scripting**.  
-It automates routine system tasks such as **backups, updates, cleanup, and log monitoring** —  
-all accessible via a simple **interactive menu**.
+A fully automated System Maintenance Suite designed using pure Bash scripting and containerized with Docker.
+It simplifies essential system management tasks like backups, updates, cleanup, and log monitoring, all from a neat menu-based interface.
 
----
+⚡ Key Highlights
 
-## 🚀 Features
+🧳 Smart Backup Automation
 
-- 🗂 **Automated Backups** — Create timestamped `.tar.gz` backups of any directory  
-  and keep only the last _N_ backups automatically.
+Instantly archive and compress directories into .tar.gz format
 
-- ⚙️ **System Update & Cleanup** — Perform `apt update`, `upgrade`, and cleanup  
-  operations in a controlled container environment.
+Keeps your last N backups and removes outdated ones automatically
 
-- 🧾 **Log Monitoring** — Scan any log file for critical keywords like  
-  `error`, `fail`, `unauthorized`, `critical`, and `panic`,  
-  with results saved to structured logs.
+🧼 System Update & Cleanup Module
 
-- 🧭 **Interactive Menu** — Easily run all modules manually via a  
-  text-based interactive interface.
+Handles apt update, upgrade, and system cleanup routines safely inside a Docker environment
 
-- 🐳 **Dockerized Setup** — Self-contained environment with all dependencies  
-  (Bash, cron, coreutils, etc.) built into a minimal Ubuntu image.
+📊 Log Scanner & Alert System
 
-  sys_maint_docker/
-├── Dockerfile # Docker image definition
-├── entrypoint.sh # Container entrypoint
-├── scripts/
-│ ├── backup.sh # Creates backups and rotates old ones
-│ ├── update_cleanup.sh # Updates & cleans packages
-│ ├── log_monitor.sh # Scans log files for errors/warnings
-│ └── suite_menu.sh # Interactive menu interface
-└── data/
-├── source/ # Input files (source directories/logs)
-├── backups/ # Output backups (.tar.gz)
-└── logs/ # Generated logs (per-module + alerts)
+Scans through log files for critical patterns such as error, fail, or panic
 
+Generates structured alert logs for quick debugging
 
----
+💻 Interactive Terminal Menu
 
-## ⚙️ Prerequisites
+Run all modules manually using a simple, text-based menu
 
-- **Docker Desktop** installed and running  
-- **Git Bash** (recommended) or **WSL (Ubuntu)**  
-- Basic familiarity with command line usage
+🐋 Containerized Setup
 
----
+All dependencies (Bash, Cron, coreutils) are bundled in a minimal Ubuntu Docker image
 
-## 🧩 Setup Instructions
+No need to clutter your host machine
 
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/Equinox009-png/sys_maint_docker.git
-cd sys_maint_docker
+🧩 Project Layout
+sys_maint_suite/
+├── Dockerfile               # Docker image definition
+├── docker-compose.yml       # Optional: Compose file for service orchestration
+├── entrypoint.sh            # Default container entrypoint
+├── scripts/                 # Main Bash scripts for automation
+│   ├── backup.sh            # Handles directory backups & rotation
+│   ├── update_cleanup.sh    # Manages system updates & cleanups
+│   ├── log_monitor.sh       # Scans log files for errors/warnings
+│   └── suite_menu.sh        # Interactive menu interface
+└── data/                    # Mounted volume for persistent data
+    ├── source/              # Input files / directories
+    ├── backups/             # Generated backup archives (.tar.gz)
+    └── logs/                # Logs for all operations
 
-2️⃣ Build the Docker Image
-docker build -t sys_maint_suite:latest .
+⚙️ Requirements
 
-3️⃣ Prepare Data Folders
-mkdir -p data/logs data/backups data/source
+Before you begin, ensure the following tools are installed:
 
+Docker Desktop (latest version)
 
-(Optional: create a test log file)
+Git Bash or WSL (Ubuntu) terminal
 
-echo "2025-11-07 ERROR: Disk space low" > data/source/sample.log
+Basic understanding of command-line navigation
 
-💻 Usage
-▶️ Run Interactive Menu (Recommended)
+🚀 Setup Guide
+Step 1️⃣ — Clone this Repository
+git clone https://github.com/HADES5800/BASH_SCRIPTING_SYST_MAIN_DOCKERS_CAPSTONE_PROJECT.git
+cd BASH_SCRIPTING_SYST_MAIN_DOCKERS_CAPSTONE_PROJECT
 
-In Git Bash:
+Step 2️⃣ — Build the Docker Image
+docker build -t maint_suite:latest .
+
+Step 3️⃣ — Prepare Folder Structure
+mkdir -p data/logs data/source data/backups
+echo "2025-11-07 ERROR: Test log entry" > data/source/sample.log
+
+🧠 Usage
+▶️ Run the Interactive Menu
+
+Run this in Git Bash (adjust the path if needed):
 
 MSYS_NO_PATHCONV=1 docker run --rm -it \
-  -v "C:/Users/KANHA/Documents/sys_maint_docker/data:/data" \
-  -v "C:/Users/KANHA/Documents/sys_maint_docker/scripts:/workspace/scripts" \
-  -v "C:/Users/KANHA:/host/Users/KANHA:ro" \
-  sys_maint_suite:latest /workspace/scripts/suite_menu.sh
+  -v "C:/Users/Pratyush/Documents/sys_maint_suite/data:/data" \
+  -v "C:/Users/Pratyush/Documents/sys_maint_suite/scripts:/workspace/scripts" \
+  maint_suite:latest /workspace/scripts/suite_menu.sh
 
-
-Menu Options:
-
-===========================================
-   🔧 System Maintenance Suite - MENU
-===========================================
-1) Run Backup Now
-2) Run Update & Cleanup
-3) Run Log Monitor
-4) Show Scripts Directory
-5) Run Full Maintenance Suite
+🧭 Menu Options
+=============================================
+     ⚙️  System Maintenance Suite - MENU
+=============================================
+1) Create a Backup
+2) Update & Cleanup System
+3) Analyze Logs
+4) View Script Files
+5) Run Complete Maintenance Suite
 6) Exit
-===========================================
+=============================================
 
-🗂 Example Paths
-Windows Path	Docker Path Inside Container
-C:\Users\KANHA\Documents\sys_maint_docker\data	/data
-C:\Users\KANHA\Documents\sys_maint_docker\data\source\sample.log	/data/source/sample.log
-C:\Users\KANHA\Documents\projects	/host/Users/KANHA/Documents/projects
-🧾 Log Output
-Module	Log File
+📜 Example Backup Command
+
+To manually run a backup outside the menu:
+
+MSYS_NO_PATHCONV=1 docker run --rm -it \
+  -v "C:/Users/Pratyush/Documents/sys_maint_suite/data:/data" \
+  maint_suite:latest /workspace/scripts/backup.sh \
+  /data/source /data/backups 3 /data/logs/manual_backup.log
+
+🗂️ Log & Output Files
+Module	Log File Location
 Backup	/data/logs/backup.log
 Update & Cleanup	/data/logs/update_cleanup.log
 Log Monitor	/data/logs/log_monitor.log
-Alerts Summary	/data/logs/alerts.log
-Full Run	/data/logs/full_run_<timestamp>.log
+Full Maintenance Run	/data/logs/full_run_<timestamp>.log
+🧹 Cleanup Commands
 
-All logs are automatically created inside data/logs.
-
-🧮 Example Backup Command
-
-To manually run a backup (outside the menu):
-
-MSYS_NO_PATHCONV=1 docker run --rm -it \
-  -v "C:/Users/KANHA/Documents/sys_maint_docker/data:/data" \
-  -v "C:/Users/KANHA:/host/Users/KANHA:ro" \
-  sys_maint_suite:latest /workspace/scripts/backup.sh \
-  /host/Users/KANHA/Documents/projects /data/backups 3 /data/logs/backup_test.log
-
-🧹 Cleaning Up
-
-To remove all containers:
+Remove all stopped containers:
 
 docker ps -a
-docker stop <container_id>
-docker rm <container_id>
+docker rm -f $(docker ps -aq)
 
 
-To rebuild the image after making script changes:
+Rebuild the image if changes are made:
 
-docker build -t sys_maint_suite:latest .
+docker build -t maint_suite:latest .
 
-📊 Sample Outputs
+🎯 Sample Log Output
+[2025-11-07 22:05:47] Backup completed successfully.
+[2025-11-07 22:05:47] File created: /data/backups/source_backup_2025-11-07_220547.tar.gz
 
-Backup Completed
-
-[2025-11-07 22:05:47] Archive created: /data/backups/projects_backup_2025-11-07_220547.tar.gz
-[2025-11-07 22:05:47] Backup finished successfully
-
-
-Log Monitor Results
-
-[2025-11-07 17:52:43] Found matches for 'error':
+[2025-11-07 17:52:43] Found 'error' in log:
 4:2025-11-07 ERROR: Disk space low on drive C:
 
-📜 License
+🧑‍💻 Developer
 
-This project is open-source and free to use for educational and personal purposes.
-Feel free to modify it and improve its functionality.
-
-👩‍💻 Author
-
-Developed by: Jyoti Prakash Swain (Equinox)
+Created by: Pratyush Kumar Sahoo
 Branch: Electronics and Communication Engineering
 Year: 4th Year
 
-“Automating the boring stuff — one script at a time.” 🌙
-
----
-
-## 📁 Project Structure
-
+“Turning Bash scripts into smarter systems — one container at a time.” ⚙️
